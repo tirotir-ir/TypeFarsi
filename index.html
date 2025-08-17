@@ -1,246 +1,548 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>تمرین تایپ فارسی تیروتیر - tirotir.ir</title>
-  <style>
-    body {
-      font-family: Tahoma, sans-serif;
-      direction: rtl;
-      text-align: center;
-      background-color: #f2f2f2;
-      padding: 20px;
-    }
-    h1 {
-      color: #333;
-    }
-    #lessonSelect, #keyboardToggle {
-      margin: 15px;
-      font-size: 18px;
-      padding: 5px;
-    }
-    #exercise {
-      font-size: 24px;
-      margin: 20px;
-      color: #333;
-    }
-    #inputBox {
-      width: 80%;
-      font-size: 22px;
-      padding: 10px;
-    }
-    #result {
-      margin-top: 20px;
-      font-size: 20px;
-      color: green;
-    }
-    #timer {
-      font-size: 22px;
-      margin-top: 10px;
-      color: #d9534f;
-    }
-    button {
-      padding: 10px 20px;
-      font-size: 18px;
-      margin-top: 20px;
-      cursor: pointer;
-      background-color: #4CAF50;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      transition: background-color 0.3s ease;
-    }
-    button:hover {
-      background-color: #45a049;
-    }
-    .wrong {
-      background-color: #f8d7da;
-      color: #721c24;
-    }
-    #keyboardGuide {
-      margin-top: 30px;
-      padding: 20px;
-      background: white;
-      display: none;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      width: 80%;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .keyboard-row {
-      display: flex;
-      justify-content: center;
-      margin: 5px 0;
-    }
-    .key {
-      border: 1px solid #ccc;
-      padding: 10px 12px;
-      margin: 2px;
-      border-radius: 5px;
-      background-color: #e0e0e0;
-      font-size: 18px;
-      min-width: 35px;
-      text-align: center;
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تمرین تایپ فارسی تیروتیر - tirotir.ir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+         :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --accent-color: #4fc3f7;
+            --success-color: #4CAF50;
+            --error-color: #f44336;
+            --warning-color: #ff9800;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #f8f9fa;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 3px;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .control-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+        
+        select,
+        button {
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        select {
+            background-color: white;
+            min-width: 200px;
+            cursor: pointer;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(79, 195, 247, 0.2);
+        }
+        
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        #exercise {
+            font-size: 1.5rem;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+            line-height: 2;
+            text-align: justify;
+        }
+        
+        #inputBox {
+            width: 100%;
+            font-size: 1.2rem;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            transition: var(--transition);
+        }
+        
+        #inputBox:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.2);
+        }
+        
+        #inputBox.wrong {
+            border-color: var(--error-color);
+            background-color: rgba(244, 67, 54, 0.05);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat-box {
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            min-width: 200px;
+            flex: 1;
+        }
+        
+        .stat-box i {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .stat-box h3 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-box p {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        #result {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .success {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #2e7d32;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .error {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #c62828;
+            border-left: 4px solid var(--error-color);
+        }
+        
+        .warning {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: #e65100;
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        #keyboardGuide {
+            margin-top: 40px;
+            padding: 25px;
+            background: white;
+            display: none;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 100%;
+        }
+        
+        .keyboard-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+        
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            margin: 8px 0;
+        }
+        
+        .key {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            margin: 3px;
+            border-radius: 5px;
+            background-color: #f5f5f5;
+            font-size: 1.1rem;
+            min-width: 45px;
+            text-align: center;
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .key:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .home-row {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        @media (max-width: 768px) {
+            .control-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            select,
+            button {
+                width: 100%;
+            }
+            #exercise {
+                font-size: 1.2rem;
+                padding: 15px;
+            }
+            .stat-box {
+                min-width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <h1>تمرین تایپ ده‌انگشتی فارسی تیروتیر</h1>
-  <label for="lessonSelect">انتخاب درس:</label>
-  <select id="lessonSelect">
-    <option value="0">درس ۱</option>
-    <option value="1">درس ۲</option>
-    <option value="2">درس ۳</option>
-    <option value="3">درس ۴</option>
-    <option value="4">درس ۵</option>
-    <option value="5">درس ۶</option>
-    <option value="6">درس ۷</option>
-    <option value="7">درس ۸</option>
-    <option value="8">درس ۹</option>
-    <option value="9">درس ۱۰</option>
-    <option value="10">درس ۱۱ - علائم نگارشی</option>
-    <option value="11">درس ۱۲ - اعداد فارسی</option>
-    <option value="12">درس ۱۳ - کلمات کامل</option>
-    <option value="13">درس ۱۴ - حروف ث، ح، خ</option>
-    <option value="14">درس ۱۵ - حروف ع، غ</option>
-    <option value="15">درس ۱۶ - حروف ف، ض</option>
-    <option value="16">درس ۱۷ - کلمات عربی‌ریشه</option>
-    <option value="17">درس ۱۸ - تمرین دیکته‌ای</option>
-    <option value="18">درس ۱۹ - تمرین سرعتی</option>
-    <option value="random">تصادفی</option>
-  </select>
+    <div class="container">
+        <h1><i class="fas fa-keyboard"></i> تمرین تایپ ده‌انگشتی فارسی تیروتیر</h1>
 
-  <button id="keyboardToggle">نمایش/پنهان‌کردن صفحه‌کلید مجازی</button>
+        <div class="control-group">
+            <div class="control-item">
+                <label for="lessonSelect"><i class="fas fa-book-open"></i> انتخاب درس:</label>
+                <select id="lessonSelect">
+          <option value="0">درس 1 - ت و ب</option>
+          <option value="1">درس 2 - ن و ی</option>
+          <option value="2">درس 3 - ترکیب حروف</option>
+          <option value="3">درس 4 - ک و ش</option>
+          <option value="4">درس 5 - ژ و ص</option>
+          <option value="5">درس 6 - د و گ</option>
+          <option value="6">درس 7 - چ و ل</option>
+          <option value="7">درس 8 - ر و ق</option>
+          <option value="8">درس 9 - ط و ظ</option>
+          <option value="9">درس 10 - ذ و ز</option>
+          <option value="10">درس 11 - علائم نگارشی</option>
+          <option value="11">درس 12 - اعداد فارسی</option>
+          <option value="12">درس 13 - کلمات کامل</option>
+          <option value="13">درس 14 - ث، ح، خ</option>
+          <option value="14">درس 15 - ع، غ</option>
+          <option value="15">درس 16 - ف، ض</option>
+          <option value="16">درس 17 - کلمات عربی‌ریشه</option>
+          <option value="17">درس 18 - تمرین دیکته‌ای</option>
+          <option value="18">درس 19 - تمرین سرعتی</option>
+          <option value="random">تمرین تصادفی</option>
+        </select>
+            </div>
+        </div>
 
-  <div id="exercise">برای شروع تمرین، درس را انتخاب کن و دکمه زیر را بزن.</div>
-  <input type="text" id="inputBox" placeholder="اینجا تایپ کن..." disabled />
-  <div id="timer"></div>
-  <div id="result"></div>
-  <button onclick="startExercise()">شروع تمرین</button>
+        <div class="action-buttons">
+            <button onclick="startExercise()" class="btn-success">
+        <i class="fas fa-play"></i> شروع تمرین
+      </button>
+            <button id="keyboardToggle" class="btn-secondary">
+        <i class="fas fa-keyboard"></i> نمایش صفحه‌کلید
+      </button>
+        </div>
 
-  <div id="keyboardGuide">
-    <div class="keyboard-row">
-      <span class="key">ض</span><span class="key">ص</span><span class="key">ث</span><span class="key">ق</span><span class="key">ف</span><span class="key">غ</span><span class="key">ع</span><span class="key">ه</span><span class="key">خ</span><span class="key">ح</span><span class="key">ج</span><span class="key">چ</span>
+        <div id="exercise">برای شروع تمرین، درس مورد نظر را انتخاب کرده و دکمه «شروع تمرین» را کلیک کنید.</div>
+        <input type="text" id="inputBox" placeholder="متن تمرین را اینجا تایپ کنید..." disabled />
+
+        <div class="stats">
+            <div class="stat-box">
+                <i class="fas fa-stopwatch"></i>
+                <h3>زمان باقی‌مانده</h3>
+                <p id="timer">60 ثانیه</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-tachometer-alt"></i>
+                <h3>سرعت تایپ</h3>
+                <p id="speed">0 WPM</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-check-circle"></i>
+                <h3>دقت تایپ</h3>
+                <p id="accuracy">100%</p>
+            </div>
+        </div>
+
+        <div id="result"></div>
+
+        <div id="keyboardGuide">
+            <div class="keyboard-title">صفحه کلید فارسی - محل قرارگیری انگشتان</div>
+            <div class="keyboard-row">
+                <span class="key">ض</span><span class="key">ص</span><span class="key">ث</span><span class="key">ق</span><span class="key">ف</span><span class="key">غ</span><span class="key">ع</span><span class="key">ه</span><span class="key">خ</span>
+                <span class="key">ح</span><span class="key">ج</span><span class="key">چ</span>
+            </div>
+            <div class="keyboard-row">
+                <span class="key home-row">ش</span><span class="key home-row">س</span><span class="key home-row">ی</span><span class="key home-row">ب</span><span class="key home-row">ل</span><span class="key home-row">ا</span><span class="key home-row">ت</span>
+                <span class="key home-row">ن</span><span class="key home-row">م</span><span class="key home-row">ک</span><span class="key home-row">گ</span>
+            </div>
+            <div class="keyboard-row">
+                <span class="key">ظ</span><span class="key">ط</span><span class="key">ز</span><span class="key">ر</span><span class="key">ذ</span><span class="key">د</span><span class="key">ئ</span><span class="key">و</span><span class="key">پ</span>
+                <span class="key">؟</span>
+            </div>
+        </div>
     </div>
-    <div class="keyboard-row">
-      <span class="key">ش</span><span class="key">س</span><span class="key">ی</span><span class="key">ب</span><span class="key">ل</span><span class="key">ا</span><span class="key">ت</span><span class="key">ن</span><span class="key">م</span><span class="key">ک</span><span class="key">گ</span>
-    </div>
-    <div class="keyboard-row">
-      <span class="key">ظ</span><span class="key">ط</span><span class="key">ز</span><span class="key">ر</span><span class="key">ذ</span><span class="key">د</span><span class="key">ئ</span><span class="key">و</span><span class="key">پ</span><span class="key">؟</span>
-    </div>
-  </div>
-  <!-- <div>  
-    <a href="http://tirotir.ir">آموزشگاه هوش مصنوعی</a>
-  </div> -->
-  <script>
-    const exercises = [
-      // درس 1: ت و ب و فاصله
-      "ت ب ت ب ب ت ت ب",
-      // درس 2: ن و ی + قبلی‌ها
-      "ن ی ن ن ی ی ن ی",
-      // درس 3: ت ب ن ی ب ن ی ت ن ت ی (ترکیب بیشتر)
-      "ت ب ن ی ب ن ی ت ن ت ی",
-      // درس 4: ک و ش
-      "ش ک م س ن ی ب ت",
-      // درس 5: ژ و ص
-      "ژ ص ک ش ن ژ ت ص",
-      // درس 6: د و گ
-      "د ب ت گ گ د ش ک",
-      // درس 7: چ و ل
-      "چ ل ت ب ل ن چ ک",
-      // درس 8: ر و ق
-      "ر ق چ ک ق ش ر ل",
-      // درس 9: ط و ظ
-      "ط ظ ب ک ن ط ش ظ",
-      // درس 10: ذ و ز
-      "ذ ز ک ش ز ن ذ ت",
-      // درس 11: علائم نگارشی
-      "برو خانه. سلام، خوبی؟ چه خبر! کجا می‌روی؟",
-      // درس 12: اعداد فارسی
-      "۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۰",
-      // درس 13: کلمات کامل
-      "کتاب دفتر مدرسه خانه برو بیا بخوان بگیر",
-      // درس 14: ث، ح، خ
-      "ث ح خ ک خ ث ب ح",
-      // درس 15: ع، غ
-      "ع غ ش ک غ ن ع ل",
-      // درس 16: ف، ض
-      "ف ض ک ش ض ن ف ت",
-      // درس 17: کلمات عربی‌ریشه
-      "ثواب حفظ خطر عقل غریب ضعف عضله فصاحت",
-      // درس 18: تمرین دیکته‌ای
-      "امروز هوا بسیار خوب است حافظه قوی نتیجه تمرین زیاد است عضله ذهن با تکرار قوی‌تر می‌شود",
-      // درس 19: تمرین سرعتی (کلمات و جملات)
-      "کلمات جمله معنی درست تایپ سریع و دقیق مهارت مهمی است هر روز تمرین یعنی یک گام به جلو"
-    ];
 
-    let current = "";
-    let startTime;
-    let timerInterval;
-    let timeLeft = 60;
+    <script>
+        const exercises = [
+            // درس 1: ت و ب و فاصله
+            "ت ب ت ب ب ت ت ب",
+            // درس 2: ن و ی + قبلی‌ها
+            "ن ی ن ن ی ی ن ی",
+            // درس 3: ت ب ن ی ب ن ی ت ن ت ی (ترکیب بیشتر)
+            "ت ب ن ی ب ن ی ت ن ت ی",
+            // درس 4: ک و ش
+            "ش ک م س ن ی ب ت",
+            // درس 5: ژ و ص
+            "ژ ص ک ش ن ژ ت ص",
+            // درس 6: د و گ
+            "د ب ت گ گ د ش ک",
+            // درس 7: چ و ل
+            "چ ل ت ب ل ن چ ک",
+            // درس 8: ر و ق
+            "ر ق چ ک ق ش ر ل",
+            // درس 9: ط و ظ
+            "ط ظ ب ک ن ط ش ظ",
+            // درس 10: ذ و ز
+            "ذ ز ک ش ز ن ذ ت",
+            // درس 11: علائم نگارشی
+            "برو خانه. سلام، خوبی؟ چه خبر! کجا می‌روی؟",
+            // درس 12: اعداد فارسی
+            "۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۰",
+            // درس 13: کلمات کامل
+            "کتاب دفتر مدرسه خانه برو بیا بخوان بگیر",
+            // درس 14: ث، ح، خ
+            "ث ح خ ک خ ث ب ح",
+            // درس 15: ع، غ
+            "ع غ ش ک غ ن ع ل",
+            // درس 16: ف، ض
+            "ف ض ک ش ض ن ف ت",
+            // درس 17: کلمات عربی‌ریشه
+            "ثواب حفظ خطر عقل غریب ضعف عضله فصاحت",
+            // درس 18: تمرین دیکته‌ای
+            "امروز هوا بسیار خوب است حافظه قوی نتیجه تمرین زیاد است عضله ذهن با تکرار قوی‌تر می‌شود",
+            // درس 19: تمرین سرعتی (کلمات و جملات)
+            "کلمات جمله معنی درست تایپ سریع و دقیق مهارت مهمی است هر روز تمرین یعنی یک گام به جلو"
+        ];
 
-    function startTimer() {
-      timeLeft = 60;
-      document.getElementById('timer').innerText = `⏱ زمان باقی‌مانده: ${timeLeft} ثانیه`;
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        document.getElementById('timer').innerText = `⏱ زمان باقی‌مانده: ${timeLeft} ثانیه`;
-        if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          document.getElementById('inputBox').disabled = true;
-          document.getElementById('result').innerText = '⛔ زمان تمام شد!';
+        let currentExercise = "";
+        let startTime;
+        let timerInterval;
+        let timeLeft = 60;
+        let totalTyped = 0;
+        let correctTyped = 0;
+
+        function startTimer() {
+            timeLeft = 60;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('inputBox').disabled = true;
+                    showResult('⛔ زمان تمام شد!', 'error');
+                }
+            }, 1000);
         }
-      }, 1000);
-    }
 
-    function startExercise() {
-      let selected = document.getElementById('lessonSelect').value;
-      if (selected === 'random') {
-        current = exercises[Math.floor(Math.random() * exercises.length)];
-      } else {
-        current = exercises[parseInt(selected)];
-      }
-      document.getElementById('exercise').innerText = current;
-      const inputBox = document.getElementById('inputBox');
-      inputBox.value = "";
-      inputBox.disabled = false;
-      inputBox.focus();
-      document.getElementById('result').innerText = "";
-      inputBox.classList.remove("wrong");
-      startTime = new Date();
-      clearInterval(timerInterval);
-      startTimer();
-
-      inputBox.oninput = function () {
-        const typed = inputBox.value;
-        if (current.startsWith(typed)) {
-          inputBox.classList.remove("wrong");
-        } else {
-          inputBox.classList.add("wrong");
+        function updateTimerDisplay() {
+            document.getElementById('timer').innerText = `${timeLeft} ثانیه`;
         }
-        if (typed.trim() === current.trim()) {
-          const endTime = new Date();
-          const duration = (endTime - startTime) / 1000;
-          const words = current.trim().split(/\s+/).length;
-          const wpm = Math.round((words / duration) * 60);
-          document.getElementById('result').innerText = `✅ درست! سرعت: ${wpm} واژه در دقیقه`;
-          inputBox.disabled = true;
-          clearInterval(timerInterval);
-          inputBox.classList.remove("wrong");
-        }
-      };
-    }
 
-    document.getElementById("keyboardToggle").addEventListener("click", function() {
-      const keyboard = document.getElementById("keyboardGuide");
-      if (keyboard.style.display === "none" || keyboard.style.display === "") {
-        keyboard.style.display = "block";
-      } else {
-        keyboard.style.display = "none";
-      }
-    });
-  </script>
+        function updateSpeedDisplay(wpm) {
+            document.getElementById('speed').innerText = `${wpm} WPM`;
+        }
+
+        function updateAccuracyDisplay() {
+            const accuracy = totalTyped > 0 ? Math.round((correctTyped / totalTyped) * 100) : 100;
+            document.getElementById('accuracy').innerText = `${accuracy}%`;
+            return accuracy;
+        }
+
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerText = message;
+            resultDiv.className = type;
+        }
+
+        function startExercise() {
+            let selected = document.getElementById('lessonSelect').value;
+            if (selected === 'random') {
+                currentExercise = exercises[Math.floor(Math.random() * exercises.length)];
+            } else {
+                currentExercise = exercises[parseInt(selected)];
+            }
+
+            document.getElementById('exercise').innerText = currentExercise;
+            const inputBox = document.getElementById('inputBox');
+            inputBox.value = "";
+            inputBox.disabled = false;
+            inputBox.focus();
+            showResult("", "");
+            inputBox.classList.remove("wrong");
+            startTime = new Date();
+            totalTyped = 0;
+            correctTyped = 0;
+            updateAccuracyDisplay();
+            updateSpeedDisplay(0);
+            clearInterval(timerInterval);
+            startTimer();
+
+            inputBox.oninput = function() {
+                const typed = inputBox.value;
+                totalTyped++;
+
+                if (currentExercise.startsWith(typed)) {
+                    correctTyped++;
+                    inputBox.classList.remove("wrong");
+                } else {
+                    inputBox.classList.add("wrong");
+                }
+
+                const accuracy = updateAccuracyDisplay();
+
+                if (typed.trim() === currentExercise.trim()) {
+                    const endTime = new Date();
+                    const duration = (endTime - startTime) / 1000;
+                    const words = currentExercise.trim().split(/\s+/).length;
+                    const wpm = Math.round((words / duration) * 60);
+                    updateSpeedDisplay(wpm);
+                    showResult(`✅ تبریک می‌گوییم! تمرین با موفقیت به پایان رسید. سرعت تایپ: ${wpm} واژه در دقیقه | دقت: ${accuracy}%`, 'success');
+                    inputBox.disabled = true;
+                    clearInterval(timerInterval);
+                    inputBox.classList.remove("wrong");
+                }
+            };
+        }
+
+        document.getElementById("keyboardToggle").addEventListener("click", function() {
+            const keyboard = document.getElementById("keyboardGuide");
+            if (keyboard.style.display === "none" || keyboard.style.display === "") {
+                keyboard.style.display = "block";
+                this.innerHTML = '<i class="fas fa-eye-slash"></i> پنهان کردن صفحه‌کلید';
+            } else {
+                keyboard.style.display = "none";
+                this.innerHTML = '<i class="fas fa-keyboard"></i> نمایش صفحه‌کلید';
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('inputBox').addEventListener('focus', function() {
+                this.placeholder = '';
+            });
+
+            document.getElementById('inputBox').addEventListener('blur', function() {
+                this.placeholder = 'متن تمرین را اینجا تایپ کنید...';
+            });
+        });
+    </script>
 </body>
+
 </html>
